@@ -43,7 +43,7 @@ func rmdirsonly(arg string) bool {
 func main() {
 	for _, arg1 := range os.Args[1:] {
 		files, err := filepath.Glob(arg1)
-		if err != nil {
+		if err != nil || len(files) <= 0 {
 			rmdirsonly(arg1)
 		} else {
 			for _, fn := range files {
