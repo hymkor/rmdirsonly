@@ -29,6 +29,7 @@ func rmdirsonly(arg string) bool {
 		}
 	}
 	if allEmpty {
+		os.Chmod(arg, 0777)
 		err := os.Remove(arg)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "%s: os.Remove: %s\n", arg, err.Error())
