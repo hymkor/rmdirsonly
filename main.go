@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"time"
 )
 
 func rmdirsonly(arg string) bool {
@@ -30,10 +31,18 @@ func rmdirsonly(arg string) bool {
 	}
 	if allEmpty {
 		os.Chmod(arg, 0777)
-		err := os.Remove(arg)
-		if err != nil {
+		try := 0
+		for {
+			err := os.Remove(arg)
+			if err == nil {
+				break
+			}
 			fmt.Fprintf(os.Stderr, "%s: os.Remove: %s\n", arg, err.Error())
-			return false
+			if try++; try >= 3 {
+				return false
+			}
+			fmt.Fprintln(os.Stderr, "retry after 1 second...")
+			time.Sleep(time.Second)
 		}
 		fmt.Printf("rmdir \"%s\"\n", arg)
 	}
